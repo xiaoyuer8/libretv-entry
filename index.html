@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LibreTV 入口</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1720;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+.card{width:min(92vw,430px);background:#171d26;border:1px solid #26303d;border-radius:16px;padding:26px 22px;box-sizing:border-box;text-align:center}
+h1{margin:0 0 6px;font-size:26px;letter-spacing:1px;background:linear-gradient(90deg,#4ea1ff,#ff5a7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#8b98a9;font-size:13px;margin:0 0 20px}
+.btn{display:block;padding:14px;border-radius:10px;background:linear-gradient(90deg,#0d7ea8,#12657f);color:#fff;text-decoration:none;font-size:15px;font-weight:600;margin-bottom:12px}
+.hint{color:#6f7c8c;font-size:12px;line-height:1.7}
+.st{font-size:12px;color:#5f6b7a;margin-top:14px}
+a.raw{color:#5aa9e6;word-break:break-all;font-size:12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>LibreTV</h1>
+  <p class="sub">正在跳转到当前可用线路…</p>
+  <a class="btn" id="go" href="#">进入 LibreTV</a>
+  <p class="hint">若 10 秒内没有自动跳转，点上面按钮。<br>这个入口页地址固定不变，线路变了会自动指向新地址。</p>
+  <p class="st" id="st"></p>
+  <p><a class="raw" id="raw" href="#" target="_blank">—</a></p>
+</div>
+<script>
+var TARGET = "https://oafzo-101-126-88-195.free.pinggy.net";
+var go = document.getElementById("go");
+go.href = TARGET;
+document.getElementById("raw").href = TARGET;
+document.getElementById("raw").textContent = TARGET;
+document.getElementById("st").textContent = "更新于 2026-12-09 09:50";
+setTimeout(function(){ try{ location.replace(TARGET); }catch(e){} }, 1200);
+</script>
+</body>
+</html>
